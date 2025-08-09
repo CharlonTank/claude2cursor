@@ -353,16 +353,27 @@ fn normalize_text(s: &str) -> String {
 }
 
 fn kebab(s: &str) -> String {
+    // Preserve a trailing "**" when present (used in globs)
+    let mut trailing_starstar = false;
+    let mut core = s.to_string();
+    if core.ends_with("/**") {
+        trailing_starstar = true;
+        core = core.trim_end_matches("/**").to_string();
+    }
     let mut out = String::new();
-    for c in s.chars() {
+    for c in core.chars() {
         if c.is_ascii_alphanumeric() { out.push(c.to_ascii_lowercase()); }
         else if c == '/' || c == '_' || c == ' ' || c == '-' { out.push('-'); }
         else { out.push('-'); }
     }
-    // collapse dashes
     let re = Regex::new("-+").unwrap();
-    let out = re.replace_all(&out, "-").to_string();
-    out.trim_matches('-').to_string()
+    let mut out = re.replace_all(&out, "-").to_string();
+    out = out.trim_matches('-').to_string();
+    if trailing_starstar {
+        if !out.is_empty() { out.push('-'); }
+        out.push_str("**");
+    }
+    out
 }
 
 fn strip_markdown_images(s: &str) -> String {

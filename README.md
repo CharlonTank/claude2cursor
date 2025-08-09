@@ -12,8 +12,8 @@ CLI Rust qui convertit des mémoires Claude (`CLAUDE.md`) en Cursor Rules (`.cur
 ## Installation
 
 ```bash
-cargo build --release
-./target/release/claude2cursor --help
+cargo install claude2cursor
+claude2cursor --help
 ```
 
 ## Usage
