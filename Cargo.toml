@@ -10,6 +10,11 @@ readme = "README.md"
 keywords = ["cursor", "claude", "rules", "cli", "migration"]
 categories = ["command-line-utilities"]
 exclude = ["/target", "/.git", "/.github"]
+authors = ["Charles-André Assus"]
+
+[[bin]]
+name = "claude2cursor"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"
